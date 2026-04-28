@@ -1,0 +1,297 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Miojo TV — visual system v1
+   Deck-native charcoal foundation with teal system accent and
+   warm gold conversion accent. Editorial cream surfaces for
+   community/explanatory cards.
+   ============================================================ */
+
+@layer base {
+  :root {
+    --ink: #0B0F12;
+    --ink-800: #14181C;
+    --ink-700: #1A1D21;
+    --ink-600: #22262B;
+    --ink-500: #2C3036;
+
+    --cream: #F7F4EE;
+    --cream-50: #FBF9F4;
+    --cream-200: #EFEAE0;
+    --cream-300: #E6DFD0;
+
+    --teal: #1FB6B8;
+    --teal-strong: #149FA1;
+    --teal-deep: #0D8587;
+    --teal-glow: rgba(31, 182, 184, 0.18);
+
+    --gold: #E68A3F;
+    --gold-strong: #D67226;
+    --gold-deep: #B35C1A;
+    --gold-fire: #F59E0B;
+    --gold-glow: rgba(230, 138, 63, 0.20);
+
+    --mute-100: #CCCCCC;
+    --mute-200: #A0A0A0;
+    --mute-300: #888888;
+    --mute-400: #6B6F73;
+
+    --live: #22C55E;
+
+    --hairline: rgba(255, 255, 255, 0.08);
+    --hairline-strong: rgba(255, 255, 255, 0.14);
+    --hairline-ink: rgba(11, 15, 18, 0.10);
+  }
+
+  html, body {
+    background: var(--ink);
+    color: #ECECEC;
+  }
+  body {
+    font-family: var(--font-inter), Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'ss01', 'cv11', 'kern' 1;
+  }
+  html { scroll-behavior: smooth; }
+
+  *:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--ink-800); }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.22); }
+}
+
+/* ============================================================
+   Typography — V9 / Pharos editorial discipline on dark
+   ============================================================ */
+.eyebrow {
+  font-family: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.eyebrow-mute {
+  font-family: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mute-200);
+}
+.eyebrow-num {
+  font-family: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mute-200);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.eyebrow-num::before {
+  content: attr(data-num);
+  color: var(--teal);
+  font-weight: 600;
+}
+.mono { font-family: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace; }
+.serif-italic {
+  font-family: var(--font-fraunces), Fraunces, Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: 'opsz' 144, 'SOFT' 50;
+  letter-spacing: -0.020em;
+  color: var(--gold);
+}
+.h-display {
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: clamp(2.5rem, 5.5vw, 5.75rem);
+  font-weight: 600;
+  line-height: 1.0;
+  letter-spacing: -0.030em;
+  color: #F4F4F4;
+}
+.h1 {
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: clamp(2rem, 4.2vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  color: #F4F4F4;
+}
+.h2 {
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.024em;
+  color: #F4F4F4;
+}
+.h3 {
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.014em;
+  color: #F4F4F4;
+}
+.lede {
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(255,255,255,0.78);
+}
+.body {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.74);
+}
+.stat {
+  font-family: var(--font-fraunces), Fraunces, Georgia, serif;
+  font-variation-settings: 'opsz' 144;
+  font-weight: 500;
+  font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: #F4F4F4;
+  font-feature-settings: 'tnum' 1, 'lnum' 1;
+}
+
+/* ============================================================
+   Hairlines, dividers, surface helpers
+   ============================================================ */
+.hairline { border-color: var(--hairline); }
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.16) 25%, rgba(255,255,255,0.16) 75%, transparent 100%);
+}
+
+.surface-ink {
+  background: var(--ink-800);
+  border: 1px solid var(--hairline);
+}
+.surface-ink-raised {
+  background: var(--ink-700);
+  border: 1px solid var(--hairline-strong);
+}
+.surface-cream {
+  background: var(--cream);
+  color: var(--ink);
+  border: 1px solid var(--hairline-ink);
+}
+.surface-cream-50 {
+  background: var(--cream-50);
+  color: var(--ink);
+  border: 1px solid var(--hairline-ink);
+}
+
+/* ============================================================
+   Status pulses
+   ============================================================ */
+.dot-live {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--live);
+  box-shadow: 0 0 0 0 rgba(34,197,94,0.55);
+  animation: pulseLive 1.6s ease-in-out infinite;
+}
+@keyframes pulseLive {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.7; }
+}
+
+.tag-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: rgba(255,255,255,0.04);
+  color: rgba(255,255,255,0.85);
+}
+.tag-live { border-color: rgba(34,197,94,0.32); color: var(--live); background: rgba(34,197,94,0.08); }
+.tag-loop { border-color: rgba(31,182,184,0.30); color: var(--teal); background: rgba(31,182,184,0.08); }
+.tag-premiere { border-color: rgba(245,158,11,0.30); color: var(--gold-fire); background: rgba(245,158,11,0.08); }
+.tag-partner { border-color: rgba(230,138,63,0.32); color: var(--gold); background: rgba(230,138,63,0.08); }
+.tag-members { border-color: rgba(160,160,160,0.32); color: var(--mute-100); background: rgba(160,160,160,0.06); }
+
+/* ============================================================
+   Backgrounds — cinematic foundations
+   ============================================================ */
+.bg-cinematic {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, var(--teal-glow), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 90% 80%, var(--gold-glow), transparent 60%),
+    linear-gradient(180deg, var(--ink-800) 0%, var(--ink) 100%);
+}
+.bg-onair {
+  background:
+    linear-gradient(120deg, rgba(31,182,184,0.16) 0%, rgba(11,15,18,0.0) 60%),
+    var(--ink-700);
+}
+.bg-cream-section {
+  background:
+    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(31,182,184,0.05), transparent 65%),
+    var(--cream);
+  color: var(--ink);
+}
+
+/* ============================================================
+   Channel medallion
+   ============================================================ */
+.medallion {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.04);
+  color: rgba(255,255,255,0.92);
+  flex-shrink: 0;
+}
+.medallion-teal {
+  background: linear-gradient(135deg, rgba(31,182,184,0.22), rgba(31,182,184,0.06));
+  border-color: rgba(31,182,184,0.40);
+  color: var(--teal);
+}
+.medallion-gold {
+  background: linear-gradient(135deg, rgba(230,138,63,0.22), rgba(230,138,63,0.06));
+  border-color: rgba(230,138,63,0.40);
+  color: var(--gold);
+}
+
+/* ============================================================
+   Reveal motion
+   ============================================================ */
+.fade-in-up {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

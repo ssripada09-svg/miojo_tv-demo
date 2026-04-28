@@ -1,0 +1,10 @@
+{
+  "name": "Miojo TV",
+  "short_name": "Miojo TV",
+  "description": "A curated community network for the Miojo world.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0F12",
+  "theme_color": "#0B0F12",
+  "icons": []
+}
