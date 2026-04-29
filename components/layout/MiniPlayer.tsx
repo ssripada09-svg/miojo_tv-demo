@@ -9,7 +9,6 @@ import { ChannelMedallion } from "@/components/ui/ChannelMedallion"
 
 export function MiniPlayer() {
   const min = useNowMinute()
-  // Prefer Beauty Days Live, then Soft Life, then anything live.
   const candidates = ["ch-beauty-live", "ch-wellness-reset", "ch-creators-rituals"]
   let item = null
   for (const c of candidates) {
@@ -30,19 +29,26 @@ export function MiniPlayer() {
 
   return (
     <div className="fixed bottom-14 md:bottom-3 left-3 right-3 md:left-auto md:right-4 md:w-[420px] z-40">
-      <div className="surface-ink-raised rounded-lg shadow-md overflow-hidden">
+      <div className="surface-card-raised rounded-lg shadow-lg overflow-hidden">
         <div className="flex items-stretch gap-3 p-2.5">
-          <div className="w-14 h-14 rounded-md bg-onair flex items-center justify-center shrink-0">
+          <div
+            className="w-14 h-14 rounded-md flex items-center justify-center shrink-0 surface-forest"
+            data-on-forest=""
+            style={{
+              background:
+                "radial-gradient(circle at 30% 30%, rgba(217,168,142,0.30), transparent 70%), linear-gradient(135deg, var(--forest-soft) 0%, var(--forest-deep) 100%)",
+            }}
+          >
             <button
               type="button"
-              className="w-9 h-9 rounded-full bg-[var(--teal)] text-[#0B0F12] flex items-center justify-center shadow-teal"
+              className="w-9 h-9 rounded-full bg-[var(--peach)] text-[var(--forest-deep)] flex items-center justify-center"
               aria-label="Play"
             >
               <Play size={16} strokeWidth={2.2} fill="currentColor" />
             </button>
           </div>
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 text-[10px] mono uppercase tracking-[0.16em] text-white/55">
+            <div className="flex items-center gap-2 text-[10px] mono uppercase tracking-[0.16em] text-ink/55">
               <ChannelMedallion number={channel.number} accent="teal" size="xs" />
               <span className="truncate">{channel.name}</span>
               {item.label === "live" ? (
@@ -53,19 +59,19 @@ export function MiniPlayer() {
                 <span className="tag-status ml-auto">{item.label}</span>
               )}
             </div>
-            <div className="mt-1.5 text-sm font-semibold text-white truncate">
+            <div className="mt-1.5 text-sm font-semibold text-ink truncate">
               {program.title}
             </div>
-            <div className="mt-2 h-[3px] rounded-full bg-white/10 overflow-hidden">
+            <div className="mt-2 h-[3px] rounded-full bg-ink/10 overflow-hidden">
               <div
-                className="h-full bg-[var(--teal)]"
+                className="h-full bg-[var(--clay)]"
                 style={{ width: `${(progress * 100).toFixed(1)}%` }}
               />
             </div>
           </div>
           <button
             type="button"
-            className="w-9 h-14 rounded-md flex items-center justify-center text-white/55 hover:text-white"
+            className="w-9 h-14 rounded-md flex items-center justify-center text-ink/55 hover:text-ink"
             aria-label="Volume"
           >
             <Volume2 size={16} strokeWidth={1.8} />

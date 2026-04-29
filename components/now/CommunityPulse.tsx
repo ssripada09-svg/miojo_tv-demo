@@ -24,10 +24,10 @@ export function CommunityPulse() {
             <div className="text-[14px] font-semibold mt-1.5 leading-snug">
               {c.featuredEvent.title}
             </div>
-            <div className="text-[12px] text-white/65 mt-1.5 leading-relaxed">
+            <div className="text-[12px] text-ink/65 mt-1.5 leading-relaxed">
               {c.featuredEvent.date}
             </div>
-            <div className="mt-3 pt-3 border-t hairline flex items-center justify-between text-[11px] mono uppercase tracking-[0.16em] text-white/55">
+            <div className="mt-3 pt-3 border-t hairline flex items-center justify-between text-[11px] mono uppercase tracking-[0.16em] text-ink/55">
               <span>{compactNumber(c.members)} members</span>
               <span className="text-[var(--gold)]">
                 {compactNumber(c.featuredEvent.rsvps)} RSVPs

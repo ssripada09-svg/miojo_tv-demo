@@ -11,14 +11,14 @@ export const watchTimeSeries: AnalyticsSeriesPoint[] = [
 ]
 
 export const familyShare = [
-  { family: "Beauty", value: 28, fill: "#E68A3F" },
-  { family: "Wellness", value: 22, fill: "#1FB6B8" },
-  { family: "Food", value: 14, fill: "#F59E0B" },
-  { family: "Fashion", value: 12, fill: "#5DCBCD" },
-  { family: "Cities", value: 9, fill: "#92DDDF" },
-  { family: "Brands", value: 7, fill: "#D67226" },
-  { family: "Creators", value: 5, fill: "#A0A0A0" },
-  { family: "Signal", value: 3, fill: "#888888" },
+  { family: "Beauty", value: 28, fill: "#9C2B28" },     // clay
+  { family: "Wellness", value: 22, fill: "#828651" },   // sage
+  { family: "Food", value: 14, fill: "#C5462E" },       // fire
+  { family: "Fashion", value: 12, fill: "#D9A88E" },    // peach
+  { family: "Cities", value: 9, fill: "#6A6E2F" },      // sage strong
+  { family: "Brands", value: 7, fill: "#7E2320" },      // clay strong
+  { family: "Creators", value: 5, fill: "#C9947A" },    // peach strong
+  { family: "Signal", value: 3, fill: "#1B2820" },      // forest
 ]
 
 export const cityHeat = [

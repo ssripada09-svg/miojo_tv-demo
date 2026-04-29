@@ -16,13 +16,13 @@ const NAV = [
 export function TopNav() {
   const pathname = usePathname()
   return (
-    <header className="sticky top-0 z-40 backdrop-blur-md bg-[rgba(11,15,18,0.78)] border-b hairline">
+    <header className="sticky top-0 z-40 backdrop-blur-md bg-[rgba(242,235,216,0.85)] border-b hairline">
       <div className="container flex items-center justify-between py-3.5">
         <Link href="/" className="flex items-center gap-3">
           <Logo />
           <div className="leading-none">
             <div className="serif-italic text-[1.25rem] leading-none">Miojo TV</div>
-            <div className="text-[9px] mono uppercase tracking-[0.22em] text-white/45 mt-1">
+            <div className="text-[9px] mono uppercase tracking-[0.22em] text-ink/45 mt-1">
               The Miojo World, Programmed
             </div>
           </div>
@@ -37,7 +37,7 @@ export function TopNav() {
                 href={item.href}
                 className={cn(
                   "relative px-3 py-2 text-[13px] font-medium tracking-[0.005em] transition-colors",
-                  active ? "text-white" : "text-white/55 hover:text-white/85",
+                  active ? "text-ink" : "text-ink/55 hover:text-ink/85",
                 )}
               >
                 {item.label}
@@ -52,13 +52,13 @@ export function TopNav() {
         <div className="hidden md:flex items-center gap-2">
           <Link
             href="/community"
-            className="px-3 py-2 text-[13px] font-medium text-white/75 hover:text-white"
+            className="px-3 py-2 text-[13px] font-medium text-ink/75 hover:text-ink"
           >
             Join
           </Link>
           <Link
             href="/intelligence"
-            className="px-3.5 py-2 rounded-pill text-[12px] font-semibold tracking-[0.04em] uppercase border border-[rgba(31,182,184,0.55)] text-[var(--teal)] hover:bg-[rgba(31,182,184,0.10)] transition-colors"
+            className="px-3.5 py-2 rounded-pill text-[12px] font-semibold tracking-[0.04em] uppercase border border-[rgba(130,134,81,0.55)] text-[var(--teal)] hover:bg-[rgba(130,134,81,0.10)] transition-colors"
           >
             Control Room
           </Link>

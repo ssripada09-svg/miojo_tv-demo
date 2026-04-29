@@ -27,20 +27,20 @@ export function SchedulePlannerMock() {
   return (
     <div className="surface-ink rounded-lg overflow-hidden">
       <div className="px-5 py-3 border-b hairline flex items-center justify-between">
-        <div className="text-[10.5px] mono uppercase tracking-[0.18em] text-white/55">
+        <div className="text-[10.5px] mono uppercase tracking-[0.18em] text-ink/55">
           Programming calendar · today
         </div>
-        <div className="flex items-center gap-3 text-[10.5px] mono uppercase tracking-[0.16em] text-white/55">
-          <span><span className="inline-block w-2 h-2 rounded-full bg-[rgba(34,197,94,0.65)] mr-1.5" /> Live</span>
-          <span><span className="inline-block w-2 h-2 rounded-full bg-[rgba(31,182,184,0.65)] mr-1.5" /> Approved</span>
-          <span><span className="inline-block w-2 h-2 rounded-full bg-[rgba(245,158,11,0.65)] mr-1.5" /> Needs review</span>
-          <span><span className="inline-block w-2 h-2 rounded-full bg-[rgba(160,160,160,0.55)] mr-1.5" /> Members</span>
+        <div className="flex items-center gap-3 text-[10.5px] mono uppercase tracking-[0.16em] text-ink/55">
+          <span><span className="inline-block w-2 h-2 rounded-full bg-[var(--clay)] mr-1.5" /> Live</span>
+          <span><span className="inline-block w-2 h-2 rounded-full bg-[var(--sage)] mr-1.5" /> Approved</span>
+          <span><span className="inline-block w-2 h-2 rounded-full bg-[var(--fire)] mr-1.5" /> Needs review</span>
+          <span><span className="inline-block w-2 h-2 rounded-full bg-[rgba(31,42,31,0.30)] mr-1.5" /> Members</span>
         </div>
       </div>
       <div className="overflow-x-auto">
         <div style={{ minWidth: `${260 + span * PX}px` }}>
           <div
-            className="grid items-center bg-[var(--ink-700)] border-b hairline text-[10.5px] mono uppercase tracking-[0.16em] text-white/55"
+            className="grid items-center bg-[var(--cream-300)] border-b hairline text-[10.5px] mono uppercase tracking-[0.16em] text-ink/55"
             style={{ gridTemplateColumns: `260px 1fr` }}
           >
             <div className="px-4 py-3 border-r hairline">Channel</div>
@@ -80,12 +80,12 @@ export function SchedulePlannerMock() {
                     const width = (Math.min(item.endMin, end) - Math.max(item.startMin, start)) * PX
                     const tone =
                       item.label === "live"
-                        ? "border-[rgba(34,197,94,0.45)] bg-[rgba(34,197,94,0.10)] text-[rgba(34,197,94,0.95)]"
+                        ? "border-[rgba(156,43,40,0.45)] bg-[rgba(156,43,40,0.10)] text-[var(--clay)]"
                         : item.label === "members"
-                          ? "border-[rgba(160,160,160,0.45)] bg-[rgba(160,160,160,0.06)] text-white/75"
+                          ? "border-[rgba(31,42,31,0.20)] bg-[rgba(31,42,31,0.04)] text-ink/75"
                           : item.label === "premiere"
-                            ? "border-[rgba(245,158,11,0.45)] bg-[rgba(245,158,11,0.06)] text-[rgba(245,158,11,0.95)]"
-                            : "border-[rgba(31,182,184,0.45)] bg-[rgba(31,182,184,0.07)] text-[rgba(31,182,184,0.95)]"
+                            ? "border-[rgba(197,70,46,0.45)] bg-[rgba(197,70,46,0.10)] text-[var(--fire)]"
+                            : "border-[rgba(130,134,81,0.45)] bg-[rgba(130,134,81,0.10)] text-[var(--sage-deep)]"
                     return (
                       <div
                         key={idx}

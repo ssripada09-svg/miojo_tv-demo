@@ -21,7 +21,7 @@ export function MobileGuideStack() {
   return (
     <div className="md:hidden">
       <div className="surface-ink rounded-lg p-4 mb-4">
-        <div className="text-[10.5px] mono uppercase tracking-[0.16em] text-white/45 mb-2">
+        <div className="text-[10.5px] mono uppercase tracking-[0.16em] text-ink/45 mb-2">
           Filter by ritual
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -32,8 +32,8 @@ export function MobileGuideStack() {
               className={cn(
                 "px-3 py-1.5 rounded-pill text-[10.5px] mono uppercase tracking-[0.16em] border",
                 ritualFilter === r
-                  ? "bg-[var(--teal)] text-[#0B0F12] border-[var(--teal)]"
-                  : "border hairline text-white/65",
+                  ? "bg-[var(--sage)] text-[var(--ink-on-forest)] border-[var(--sage)]"
+                  : "border hairline text-ink/65",
               )}
             >
               {r === "all" ? "All" : ritualLabels[r]}
@@ -65,7 +65,7 @@ export function MobileGuideStack() {
                   <div className="text-[13px] font-semibold leading-tight truncate">
                     {channel.name}
                   </div>
-                  <div className="text-[10.5px] mono uppercase tracking-[0.16em] text-white/45 mt-0.5">
+                  <div className="text-[10.5px] mono uppercase tracking-[0.16em] text-ink/45 mt-0.5">
                     {channel.familySlug.replace("-", " · ")}
                   </div>
                 </div>
@@ -73,7 +73,7 @@ export function MobileGuideStack() {
               </div>
               {currentProgram ? (
                 <div className="mt-3">
-                  <div className="text-[11px] mono uppercase tracking-[0.16em] text-white/45">
+                  <div className="text-[11px] mono uppercase tracking-[0.16em] text-ink/45">
                     On air now · {current ? timeFromMinuteOfDay(current.endMin) : ""}
                   </div>
                   <div className="text-[14px] font-semibold mt-1 leading-snug">
@@ -81,7 +81,7 @@ export function MobileGuideStack() {
                   </div>
                 </div>
               ) : (
-                <div className="mt-3 text-[12px] text-white/55">Off air. Up next:</div>
+                <div className="mt-3 text-[12px] text-ink/55">Off air. Up next:</div>
               )}
               {upcoming.length > 0 ? (
                 <div className="mt-3 pt-3 border-t hairline space-y-2">
@@ -90,10 +90,10 @@ export function MobileGuideStack() {
                     if (!p) return null
                     return (
                       <div key={`${u.startMin}-${u.programId}`} className="flex items-center gap-3 text-[12.5px]">
-                        <span className="text-[10.5px] mono uppercase tracking-[0.16em] text-white/55 w-16 shrink-0">
+                        <span className="text-[10.5px] mono uppercase tracking-[0.16em] text-ink/55 w-16 shrink-0">
                           {timeFromMinuteOfDay(u.startMin)}
                         </span>
-                        <span className="truncate text-white/85">{p.title}</span>
+                        <span className="truncate text-ink/85">{p.title}</span>
                       </div>
                     )
                   })}

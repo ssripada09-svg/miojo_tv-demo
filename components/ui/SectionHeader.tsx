@@ -26,7 +26,7 @@ export function SectionHeader({
       {href ? (
         <Link
           href={href}
-          className="hidden md:inline-flex items-center gap-2 text-[12px] mono uppercase tracking-[0.16em] text-white/65 hover:text-white"
+          className="hidden md:inline-flex items-center gap-2 text-[12px] mono uppercase tracking-[0.16em] text-ink/65 hover:text-ink"
         >
           {hrefLabel ?? "View all"}
           <span aria-hidden>→</span>

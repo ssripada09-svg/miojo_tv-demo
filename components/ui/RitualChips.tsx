@@ -22,8 +22,8 @@ export function RitualChips({
           className={cn(
             "px-3 py-1.5 rounded-pill text-[11px] mono uppercase tracking-[0.16em] border transition-colors",
             active === r
-              ? "bg-[var(--teal)] text-[#0B0F12] border-[var(--teal)]"
-              : "border hairline text-white/65 hover:text-white hover:border-white/30",
+              ? "bg-[var(--sage)] text-[var(--ink-on-forest)] border-[var(--sage)]"
+              : "border hairline text-ink/65 hover:text-ink hover:border-ink/30",
           )}
         >
           {r === "all" ? "All Rituals" : ritualLabels[r]}

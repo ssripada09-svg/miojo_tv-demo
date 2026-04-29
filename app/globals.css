@@ -3,51 +3,89 @@
 @tailwind utilities;
 
 /* ============================================================
-   Miojo TV — visual system v1
-   Deck-native charcoal foundation with teal system accent and
-   warm gold conversion accent. Editorial cream surfaces for
-   community/explanatory cards.
+   Miojo TV — visual system v2 (deck-native).
+
+   Palette extracted from Ciarra Pardo's investor deck:
+     • cream page (#F2EBD8) + sand-cream raised cards (#E8DFC9)
+     • forest dark for inverted spreads (#1B2820)
+     • clay / brick red italic accent on cream (#9C2B28)
+     • terracotta fire (#C5462E)
+     • sage olive for eyebrows / hairlines / system accent (#828651)
+     • peach blush italic on forest (#D9A88E)
    ============================================================ */
 
 @layer base {
   :root {
-    --ink: #0B0F12;
-    --ink-800: #14181C;
-    --ink-700: #1A1D21;
-    --ink-600: #22262B;
-    --ink-500: #2C3036;
+    /* page + surfaces */
+    --cream:           #F2EBD8;
+    --cream-50:        #FBF7E8;
+    --cream-100:       #F5EFDC;
+    --cream-200:       #EFE7CF;
+    --cream-300:       #E8DFC9;
 
-    --cream: #F7F4EE;
-    --cream-50: #FBF9F4;
-    --cream-200: #EFEAE0;
-    --cream-300: #E6DFD0;
+    /* forest (inverted dark spreads) */
+    --forest:          #1B2820;
+    --forest-soft:     #243124;
+    --forest-deep:     #131C13;
 
-    --teal: #1FB6B8;
-    --teal-strong: #149FA1;
-    --teal-deep: #0D8587;
-    --teal-glow: rgba(31, 182, 184, 0.18);
+    /* ink (forest-tinted body text on cream) */
+    --ink:             #1F2A1F;
+    --ink-soft:        rgba(31,42,31,0.82);
+    --ink-muted:       rgba(31,42,31,0.62);
+    --ink-faint:       rgba(31,42,31,0.46);
+    --ink-ghost:       rgba(31,42,31,0.26);
+    --ink-on-forest:   #F2EBD8;
 
-    --gold: #E68A3F;
-    --gold-strong: #D67226;
-    --gold-deep: #B35C1A;
-    --gold-fire: #F59E0B;
-    --gold-glow: rgba(230, 138, 63, 0.20);
+    /* clay / brick (italic accent on cream + conversion CTAs) */
+    --clay:            #9C2B28;
+    --clay-strong:     #7E2320;
+    --clay-deep:       #5E1A18;
+    --fire:            #C5462E;
+    --clay-tint:       rgba(156,43,40,0.10);
 
-    --mute-100: #CCCCCC;
-    --mute-200: #A0A0A0;
-    --mute-300: #888888;
-    --mute-400: #6B6F73;
+    /* sage olive (eyebrows, hairlines, "system" accent) */
+    --sage:            #828651;
+    --sage-strong:     #6A6E2F;
+    --sage-deep:       #545727;
+    --sage-tint:       rgba(130,134,81,0.10);
 
-    --live: #22C55E;
+    /* peach blush (italic accent on forest) */
+    --peach:           #D9A88E;
+    --peach-strong:    #C9947A;
+    --peach-tint:      rgba(217,168,142,0.20);
 
-    --hairline: rgba(255, 255, 255, 0.08);
-    --hairline-strong: rgba(255, 255, 255, 0.14);
-    --hairline-ink: rgba(11, 15, 18, 0.10);
+    /* status */
+    --live:            #9C2B28;       /* live = clay red, deck-native */
+    --success:         #5C7A3F;
+    --warn:            #B45309;
+    --danger:          #9C2B28;
+
+    /* hairlines on cream */
+    --hairline:        rgba(31,42,31,0.10);
+    --hairline-strong: rgba(31,42,31,0.18);
+    --hairline-sage:   rgba(130,134,81,0.40);
+
+    /* hairlines on forest */
+    --hairline-on-forest:        rgba(242,235,216,0.10);
+    --hairline-on-forest-strong: rgba(242,235,216,0.20);
+
+    /* legacy aliases — kept so the few `var(--teal)` / `var(--gold)`
+       references inherited from prior code now pick up the sage / clay
+       palette automatically. */
+    --teal:            var(--sage);
+    --teal-strong:     var(--sage-strong);
+    --teal-deep:       var(--sage-deep);
+    --teal-glow:       rgba(130,134,81,0.18);
+    --gold:            var(--clay);
+    --gold-strong:     var(--clay-strong);
+    --gold-deep:       var(--clay-deep);
+    --gold-fire:       var(--fire);
+    --gold-glow:       rgba(156,43,40,0.18);
   }
 
   html, body {
-    background: var(--ink);
-    color: #ECECEC;
+    background: var(--cream);
+    color: var(--ink);
   }
   body {
     font-family: var(--font-inter), Inter, system-ui, sans-serif;
@@ -59,19 +97,19 @@
   html { scroll-behavior: smooth; }
 
   *:focus-visible {
-    outline: 2px solid var(--teal);
+    outline: 2px solid var(--clay);
     outline-offset: 2px;
     border-radius: 2px;
   }
 
   ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-track { background: var(--ink-800); }
-  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 4px; }
-  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.22); }
+  ::-webkit-scrollbar-track { background: var(--cream-100); }
+  ::-webkit-scrollbar-thumb { background: rgba(31,42,31,0.14); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(31,42,31,0.30); }
 }
 
 /* ============================================================
-   Typography — V9 / Pharos editorial discipline on dark
+   Typography — V9 / Pharos editorial discipline on cream
    ============================================================ */
 .eyebrow {
   font-family: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace;
@@ -79,7 +117,7 @@
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--teal);
+  color: var(--sage-deep);
 }
 .eyebrow-mute {
   font-family: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace;
@@ -87,7 +125,7 @@
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--mute-200);
+  color: var(--ink-muted);
 }
 .eyebrow-num {
   font-family: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace;
@@ -95,69 +133,77 @@
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--mute-200);
+  color: var(--ink-muted);
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
 }
 .eyebrow-num::before {
   content: attr(data-num);
-  color: var(--teal);
+  color: var(--sage-deep);
   font-weight: 600;
 }
 .mono { font-family: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace; }
+
+/* serif italic accent — clay on cream, peach on forest */
 .serif-italic {
   font-family: var(--font-fraunces), Fraunces, Georgia, serif;
   font-style: italic;
   font-weight: 400;
   font-variation-settings: 'opsz' 144, 'SOFT' 50;
   letter-spacing: -0.020em;
-  color: var(--gold);
+  color: var(--clay);
 }
+.surface-forest .serif-italic,
+[data-on-forest] .serif-italic { color: var(--peach); }
+
 .h-display {
   font-family: var(--font-inter), Inter, system-ui, sans-serif;
   font-size: clamp(2.5rem, 5.5vw, 5.75rem);
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1.0;
   letter-spacing: -0.030em;
-  color: #F4F4F4;
+  color: var(--ink);
+  text-transform: none;
 }
 .h1 {
   font-family: var(--font-inter), Inter, system-ui, sans-serif;
   font-size: clamp(2rem, 4.2vw, 3.75rem);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.02;
   letter-spacing: -0.028em;
-  color: #F4F4F4;
+  color: var(--ink);
 }
 .h2 {
   font-family: var(--font-inter), Inter, system-ui, sans-serif;
   font-size: clamp(1.5rem, 2.8vw, 2.25rem);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.024em;
-  color: #F4F4F4;
+  color: var(--ink);
 }
 .h3 {
   font-family: var(--font-inter), Inter, system-ui, sans-serif;
   font-size: 1.25rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.014em;
-  color: #F4F4F4;
+  color: var(--ink);
 }
 .lede {
   font-family: var(--font-inter), Inter, system-ui, sans-serif;
   font-size: clamp(1rem, 1.4vw, 1.25rem);
   font-weight: 400;
   line-height: 1.5;
-  color: rgba(255,255,255,0.78);
+  color: var(--ink-soft);
 }
 .body {
   font-size: 0.95rem;
   line-height: 1.6;
-  color: rgba(255,255,255,0.74);
+  color: var(--ink-muted);
 }
+
+/* deck stat — Fraunces clay, like 20+, 4, $3B+, 3 in slide 03 */
 .stat {
   font-family: var(--font-fraunces), Fraunces, Georgia, serif;
   font-variation-settings: 'opsz' 144;
@@ -165,47 +211,74 @@
   font-size: clamp(2.25rem, 4.4vw, 3.5rem);
   line-height: 0.95;
   letter-spacing: -0.035em;
-  color: #F4F4F4;
+  color: var(--clay);
   font-feature-settings: 'tnum' 1, 'lnum' 1;
 }
 
 /* ============================================================
-   Hairlines, dividers, surface helpers
+   Surfaces — cream cards on cream page, forest inverted panels
    ============================================================ */
 .hairline { border-color: var(--hairline); }
 .divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.16) 25%, rgba(255,255,255,0.16) 75%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, var(--sage-deep) 25%, var(--sage-deep) 75%, transparent 100%);
+  opacity: 0.35;
 }
 
-.surface-ink {
-  background: var(--ink-800);
+.surface-card {
+  background: var(--cream-50);
   border: 1px solid var(--hairline);
+  color: var(--ink);
+}
+.surface-card-raised {
+  background: #FFFFFF;
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+}
+.surface-sand {
+  background: var(--cream-300);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+}
+.surface-forest {
+  background: var(--forest);
+  color: var(--ink-on-forest);
+  border: 1px solid var(--hairline-on-forest);
+}
+.surface-forest .hairline,
+[data-on-forest] .hairline { border-color: var(--hairline-on-forest); }
+
+/* legacy class names from v1 — repurposed to render as cream cards */
+.surface-ink {
+  background: var(--cream-50);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
 }
 .surface-ink-raised {
-  background: var(--ink-700);
+  background: #FFFFFF;
   border: 1px solid var(--hairline-strong);
+  color: var(--ink);
 }
 .surface-cream {
-  background: var(--cream);
+  background: var(--cream-300);
+  border: 1px solid var(--hairline);
   color: var(--ink);
-  border: 1px solid var(--hairline-ink);
 }
 .surface-cream-50 {
   background: var(--cream-50);
+  border: 1px solid var(--hairline);
   color: var(--ink);
-  border: 1px solid var(--hairline-ink);
 }
 
 /* ============================================================
-   Status pulses
+   Status pulses + tags
    ============================================================ */
 .dot-live {
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: var(--live);
-  box-shadow: 0 0 0 0 rgba(34,197,94,0.55);
+  background: var(--clay);
+  box-shadow: 0 0 0 0 rgba(156,43,40,0.55);
   animation: pulseLive 1.6s ease-in-out infinite;
 }
 @keyframes pulseLive {
@@ -225,42 +298,109 @@
   padding: 4px 8px;
   border-radius: 999px;
   border: 1px solid var(--hairline-strong);
-  background: rgba(255,255,255,0.04);
-  color: rgba(255,255,255,0.85);
+  background: rgba(31,42,31,0.04);
+  color: var(--ink-soft);
+  white-space: nowrap;
 }
-.tag-live { border-color: rgba(34,197,94,0.32); color: var(--live); background: rgba(34,197,94,0.08); }
-.tag-loop { border-color: rgba(31,182,184,0.30); color: var(--teal); background: rgba(31,182,184,0.08); }
-.tag-premiere { border-color: rgba(245,158,11,0.30); color: var(--gold-fire); background: rgba(245,158,11,0.08); }
-.tag-partner { border-color: rgba(230,138,63,0.32); color: var(--gold); background: rgba(230,138,63,0.08); }
-.tag-members { border-color: rgba(160,160,160,0.32); color: var(--mute-100); background: rgba(160,160,160,0.06); }
+.surface-forest .tag-status,
+[data-on-forest] .tag-status {
+  border-color: var(--hairline-on-forest-strong);
+  background: rgba(242,235,216,0.06);
+  color: rgba(242,235,216,0.85);
+}
+
+.tag-live {
+  border-color: rgba(156,43,40,0.40);
+  color: var(--clay);
+  background: rgba(156,43,40,0.08);
+}
+.tag-loop {
+  border-color: rgba(130,134,81,0.40);
+  color: var(--sage-deep);
+  background: rgba(130,134,81,0.10);
+}
+.tag-premiere {
+  border-color: rgba(197,70,46,0.42);
+  color: var(--fire);
+  background: rgba(197,70,46,0.08);
+}
+.tag-partner {
+  border-color: rgba(156,43,40,0.40);
+  color: var(--clay);
+  background: rgba(156,43,40,0.07);
+}
+.tag-members {
+  border-color: rgba(31,42,31,0.18);
+  color: var(--ink-muted);
+  background: rgba(31,42,31,0.04);
+}
+
+/* on-forest tag overrides */
+.surface-forest .tag-live,
+[data-on-forest] .tag-live {
+  border-color: rgba(217,168,142,0.50);
+  color: var(--peach);
+  background: rgba(217,168,142,0.10);
+}
+.surface-forest .tag-loop,
+[data-on-forest] .tag-loop {
+  border-color: rgba(130,134,81,0.55);
+  color: var(--sage);
+  background: rgba(130,134,81,0.16);
+}
+.surface-forest .tag-premiere,
+[data-on-forest] .tag-premiere {
+  border-color: rgba(217,168,142,0.50);
+  color: var(--peach);
+  background: rgba(217,168,142,0.10);
+}
+.surface-forest .tag-partner,
+[data-on-forest] .tag-partner {
+  border-color: rgba(217,168,142,0.45);
+  color: var(--peach);
+  background: rgba(217,168,142,0.08);
+}
+.surface-forest .tag-members,
+[data-on-forest] .tag-members {
+  border-color: rgba(242,235,216,0.22);
+  color: rgba(242,235,216,0.75);
+  background: rgba(242,235,216,0.04);
+}
 
 /* ============================================================
-   Backgrounds — cinematic foundations
+   Backgrounds — cinematic forest panel + cream washes
    ============================================================ */
 .bg-cinematic {
   background:
-    radial-gradient(ellipse 80% 60% at 50% 0%, var(--teal-glow), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 90% 80%, var(--gold-glow), transparent 60%),
-    linear-gradient(180deg, var(--ink-800) 0%, var(--ink) 100%);
+    radial-gradient(ellipse 80% 60% at 25% 0%, rgba(217,168,142,0.18), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 80%, rgba(156,43,40,0.18), transparent 65%),
+    linear-gradient(180deg, var(--forest-soft) 0%, var(--forest) 100%);
+  color: var(--ink-on-forest);
 }
 .bg-onair {
   background:
-    linear-gradient(120deg, rgba(31,182,184,0.16) 0%, rgba(11,15,18,0.0) 60%),
-    var(--ink-700);
+    linear-gradient(120deg, rgba(130,134,81,0.16) 0%, rgba(27,40,32,0.0) 60%),
+    var(--forest-soft);
+  color: var(--ink-on-forest);
 }
 .bg-cream-section {
   background:
-    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(31,182,184,0.05), transparent 65%),
+    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(130,134,81,0.06), transparent 65%),
     var(--cream);
   color: var(--ink);
 }
+.bg-pharos-hero {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, var(--sage-tint), transparent 55%),
+    radial-gradient(circle at 20% 80%, rgba(197,70,46,0.10), transparent 45%),
+    radial-gradient(circle at 85% 40%, var(--peach-tint), transparent 50%),
+    linear-gradient(180deg, var(--cream-100) 0%, var(--cream) 100%);
+}
 
 /* ============================================================
-   Channel medallion
+   Channel medallions — cream rounds with sage / clay borders
    ============================================================ */
 .medallion {
-  width: 36px;
-  height: 36px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
@@ -269,20 +409,45 @@
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
-  border: 1px solid rgba(255,255,255,0.16);
-  background: rgba(255,255,255,0.04);
-  color: rgba(255,255,255,0.92);
+  border: 1px solid var(--hairline-strong);
+  background: var(--cream-50);
+  color: var(--ink);
   flex-shrink: 0;
 }
-.medallion-teal {
-  background: linear-gradient(135deg, rgba(31,182,184,0.22), rgba(31,182,184,0.06));
-  border-color: rgba(31,182,184,0.40);
-  color: var(--teal);
+.medallion-teal,
+.medallion-sage {
+  background: linear-gradient(135deg, rgba(130,134,81,0.16), rgba(130,134,81,0.04));
+  border-color: rgba(130,134,81,0.55);
+  color: var(--sage-deep);
 }
-.medallion-gold {
-  background: linear-gradient(135deg, rgba(230,138,63,0.22), rgba(230,138,63,0.06));
-  border-color: rgba(230,138,63,0.40);
-  color: var(--gold);
+.medallion-gold,
+.medallion-clay {
+  background: linear-gradient(135deg, rgba(156,43,40,0.14), rgba(156,43,40,0.04));
+  border-color: rgba(156,43,40,0.50);
+  color: var(--clay);
+}
+/* on forest panels, medallions invert */
+.surface-forest .medallion,
+[data-on-forest] .medallion {
+  background: rgba(242,235,216,0.08);
+  border-color: rgba(242,235,216,0.22);
+  color: var(--ink-on-forest);
+}
+.surface-forest .medallion-teal,
+.surface-forest .medallion-sage,
+[data-on-forest] .medallion-teal,
+[data-on-forest] .medallion-sage {
+  background: linear-gradient(135deg, rgba(130,134,81,0.30), rgba(130,134,81,0.10));
+  border-color: rgba(130,134,81,0.65);
+  color: var(--peach);
+}
+.surface-forest .medallion-gold,
+.surface-forest .medallion-clay,
+[data-on-forest] .medallion-gold,
+[data-on-forest] .medallion-clay {
+  background: linear-gradient(135deg, rgba(217,168,142,0.30), rgba(217,168,142,0.08));
+  border-color: rgba(217,168,142,0.55);
+  color: var(--peach);
 }
 
 /* ============================================================
@@ -295,3 +460,10 @@
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* ============================================================
+   Status utility colors (used by chart / dashboards)
+   ============================================================ */
+.status-pass    { color: var(--success); }
+.status-fail    { color: var(--danger); }
+.status-warning { color: var(--warn); }

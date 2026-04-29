@@ -1,6 +1,5 @@
 import { ArrowUpRight } from "lucide-react"
 import type { ConversionTarget } from "@/data/types"
-import { Eyebrow } from "@/components/ui/Eyebrow"
 
 export function ConversionCard({
   cta,
@@ -14,49 +13,54 @@ export function ConversionCard({
   eyebrow?: string
 }) {
   if (!cta) return null
-  const containerCls =
-    variant === "cream"
+  // Variants:
+  //   - "gold"  → forest panel with peach-italic accent, used for high-value conversions
+  //   - "cream" → sand-cream card on the cream page
+  //   - "dark"  → warmest cream raised card (default), forest text
+  const isForest = variant === "gold"
+  const containerCls = isForest
+    ? "surface-forest bg-gradient-to-br from-[var(--forest-soft)] to-[var(--forest-deep)]"
+    : variant === "cream"
       ? "surface-cream"
-      : variant === "gold"
-        ? "bg-gradient-to-br from-[#3A2410] to-[#0B0F12] border border-[rgba(230,138,63,0.30)]"
-        : "surface-ink-raised"
+      : "surface-card-raised"
 
-  const labelCls =
-    variant === "cream"
-      ? "text-[var(--ink)]"
-      : variant === "gold"
-        ? "text-[var(--gold)]"
-        : "text-[var(--gold)]"
+  const titleCls = isForest ? "h3 leading-snug !text-[var(--ink-on-forest)]" : "h3 leading-snug"
+  const detailCls = isForest
+    ? "text-[14px] mt-1.5 text-[rgba(242,235,216,0.78)]"
+    : variant === "cream"
+      ? "text-[14px] mt-1.5 text-[var(--ink-soft)]"
+      : "text-[14px] mt-1.5 text-ink/70"
+  const inventoryCls = isForest
+    ? "text-[11px] mono uppercase tracking-[0.18em] text-[rgba(242,235,216,0.65)]"
+    : variant === "cream"
+      ? "text-[11px] mono uppercase tracking-[0.18em] text-[var(--ink-soft)]"
+      : "text-[11px] mono uppercase tracking-[0.18em] text-ink/55"
+  const buttonCls = isForest
+    ? "text-[var(--peach)] border border-[rgba(217,168,142,0.55)] hover:bg-[rgba(217,168,142,0.10)]"
+    : variant === "cream"
+      ? "text-[var(--ink)] border border-[rgba(31,42,31,0.20)] hover:bg-[rgba(31,42,31,0.05)]"
+      : "text-[var(--clay)] border border-[rgba(156,43,40,0.40)] hover:bg-[rgba(156,43,40,0.07)]"
 
   return (
-    <div className={`${containerCls} rounded-lg p-5 flex flex-col gap-3`}>
-      <Eyebrow tone={variant === "cream" ? "mute" : "gold"}>
+    <div
+      className={`${containerCls} rounded-lg p-5 flex flex-col gap-3`}
+      data-on-forest={isForest ? "" : undefined}
+    >
+      <div className={`text-[11px] mono uppercase tracking-[0.18em] ${
+        isForest ? "text-[var(--peach)]" : variant === "cream" ? "text-[var(--ink-soft)]" : "text-[var(--clay)]"
+      }`}>
         {eyebrow ?? cta.type.toUpperCase().replace("_", " ")}
-      </Eyebrow>
+      </div>
       <div>
-        <div className={`h3 leading-snug ${variant === "cream" ? "!text-[var(--ink)]" : ""}`}>
-          {cta.label}
-        </div>
-        <p className={variant === "cream" ? "text-[14px] mt-1.5 text-[#3a3a3a]" : "text-[14px] mt-1.5 text-white/70"}>
-          {detail ?? cta.detail}
-        </p>
+        <div className={titleCls}>{cta.label}</div>
+        <p className={detailCls}>{detail ?? cta.detail}</p>
       </div>
       <div className="mt-auto flex items-center justify-between gap-3">
-        <div
-          className={
-            variant === "cream"
-              ? "text-[11px] mono uppercase tracking-[0.18em] text-[#3a3a3a]"
-              : "text-[11px] mono uppercase tracking-[0.18em] text-white/55"
-          }
-        >
+        <div className={inventoryCls}>
           {cta.inventoryRemaining ?? (cta.city ? cta.city : cta.family ?? "All channels")}
         </div>
         <button
-          className={`inline-flex items-center gap-1.5 rounded-pill px-3.5 py-1.5 text-[12px] font-semibold tracking-[0.04em] ${labelCls} ${
-            variant === "cream"
-              ? "border border-[rgba(11,15,18,0.20)]"
-              : "border border-[rgba(230,138,63,0.40)] hover:bg-[rgba(230,138,63,0.10)]"
-          }`}
+          className={`inline-flex items-center gap-1.5 rounded-pill px-3.5 py-1.5 text-[12px] font-semibold tracking-[0.04em] ${buttonCls}`}
         >
           {ctaActionLabel(cta.type)}
           <ArrowUpRight size={13} />
@@ -65,6 +69,7 @@ export function ConversionCard({
     </div>
   )
 }
+
 
 function ctaActionLabel(type: ConversionTarget["type"]): string {
   switch (type) {

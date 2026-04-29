@@ -5,7 +5,7 @@ import type { RightsStatus, SourceType } from "@/data/types"
 export function MediaLibraryTable() {
   return (
     <div className="surface-ink rounded-lg overflow-hidden">
-      <div className="px-5 py-3 border-b hairline text-[10.5px] mono uppercase tracking-[0.18em] text-white/55 grid grid-cols-[1.6fr_1fr_1fr_0.6fr_0.8fr_0.8fr] gap-3">
+      <div className="px-5 py-3 border-b hairline text-[10.5px] mono uppercase tracking-[0.18em] text-ink/55 grid grid-cols-[1.6fr_1fr_1fr_0.6fr_0.8fr_0.8fr] gap-3">
         <div>Asset</div>
         <div>Source</div>
         <div>Rights</div>
@@ -17,28 +17,28 @@ export function MediaLibraryTable() {
         {mediaLibrary.map((m) => (
           <div
             key={m.id}
-            className="px-5 py-3.5 grid grid-cols-[1.6fr_1fr_1fr_0.6fr_0.8fr_0.8fr] gap-3 items-center hover:bg-white/[0.02]"
+            className="px-5 py-3.5 grid grid-cols-[1.6fr_1fr_1fr_0.6fr_0.8fr_0.8fr] gap-3 items-center hover:bg-ink/[0.04]"
           >
             <div className="min-w-0">
               <div className="text-[13.5px] font-semibold leading-tight truncate">
                 {m.programId}
               </div>
-              <div className="text-[10.5px] mono uppercase tracking-[0.16em] text-white/45 mt-0.5 truncate">
+              <div className="text-[10.5px] mono uppercase tracking-[0.16em] text-ink/45 mt-0.5 truncate">
                 {m.uploader} · {m.createdAt}
               </div>
             </div>
-            <div className="text-[12px] text-white/75">
+            <div className="text-[12px] text-ink/75">
               {sourceLabel(m.sourceType)}
             </div>
             <div>
               <span className={`tag-status ${rightsTone(m.rightsStatus)}`}>{rightsLabel(m.rightsStatus)}</span>
             </div>
-            <div className="text-[12px] text-white/75 mono">{formatMinutes(m.duration)}</div>
-            <div className="text-[11px] mono uppercase tracking-[0.16em] text-white/55">
+            <div className="text-[12px] text-ink/75 mono">{formatMinutes(m.duration)}</div>
+            <div className="text-[11px] mono uppercase tracking-[0.16em] text-ink/55">
               {m.processingStatus.replace("_", " ")}
-              <div className="text-[10.5px] text-white/45 mt-0.5">caption · {m.transcriptStatus}</div>
+              <div className="text-[10.5px] text-ink/45 mt-0.5">caption · {m.transcriptStatus}</div>
             </div>
-            <div className="text-[12px] text-white/75 truncate">{m.channelAssignment}</div>
+            <div className="text-[12px] text-ink/75 truncate">{m.channelAssignment}</div>
           </div>
         ))}
       </div>

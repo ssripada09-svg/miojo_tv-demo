@@ -3,7 +3,7 @@ import { intakeQueue } from "@/data/intake"
 export function IntakeQueuePanel() {
   return (
     <div className="surface-ink rounded-lg overflow-hidden">
-      <div className="px-5 py-3 border-b hairline text-[10.5px] mono uppercase tracking-[0.18em] text-white/55 flex items-center gap-3">
+      <div className="px-5 py-3 border-b hairline text-[10.5px] mono uppercase tracking-[0.18em] text-ink/55 flex items-center gap-3">
         Content intake queue · {intakeQueue.length} items
         <span className="ml-auto text-[var(--gold)]">3 awaiting Miojo Code</span>
       </div>
@@ -45,14 +45,14 @@ export function IntakeQueuePanel() {
             >
               <div className="min-w-0">
                 <div className="text-[13.5px] font-semibold leading-tight truncate">{it.title}</div>
-                <div className="text-[10.5px] mono uppercase tracking-[0.16em] text-white/55 mt-0.5">
+                <div className="text-[10.5px] mono uppercase tracking-[0.16em] text-ink/55 mt-0.5">
                   {sourceLabel} · {it.contributor} · {it.submittedAt}
                 </div>
               </div>
-              <div className="text-[11.5px] text-white/65 leading-snug">{it.notes}</div>
-              <div className="text-[10.5px] mono uppercase tracking-[0.16em] text-white/55">
+              <div className="text-[11.5px] text-ink/65 leading-snug">{it.notes}</div>
+              <div className="text-[10.5px] mono uppercase tracking-[0.16em] text-ink/55">
                 Family · {it.proposedFamily.replace("-", " · ")}
-                <div className="text-white/45 mt-0.5">Rights · {rightsLabel}</div>
+                <div className="text-ink/45 mt-0.5">Rights · {rightsLabel}</div>
               </div>
               <div className="flex md:justify-end">
                 <span className={`tag-status ${statusTone}`}>{statusLabel}</span>

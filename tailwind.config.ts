@@ -16,67 +16,85 @@ const config: Config = {
     },
     extend: {
       colors: {
-        // Deck palette — Miojo TV charcoal foundation
+        // Deck palette — Miojo TV cream foundation
         ink: {
-          DEFAULT: "#0B0F12", // primary near-black
-          900: "#0B0F12",
-          800: "#14181C",
-          700: "#1A1D21",
-          600: "#22262B",
-          500: "#2C3036",
+          DEFAULT: "#1F2A1F", // forest-tinted text on cream
+          900: "#0E140E",
+          800: "#13211A",
+          700: "#1A2820",
+          600: "#243124",
+          500: "#3A4634",
         },
-        // Editorial off-cream surfaces
+        forest: {
+          DEFAULT: "#1B2820",
+          soft: "#243124",
+          deep: "#131C13",
+        },
         cream: {
-          DEFAULT: "#F7F4EE",
-          50: "#FBF9F4",
-          100: "#F7F4EE",
-          200: "#EFEAE0",
-          300: "#E6DFD0",
+          DEFAULT: "#F2EBD8",
+          50: "#FBF7E8",
+          100: "#F5EFDC",
+          200: "#EFE7CF",
+          300: "#E8DFC9",
         },
-        // Miojo / Pharos teal — system, live, intelligence
+        // Clay / brick red — italic display + conversion CTAs
+        clay: {
+          DEFAULT: "#9C2B28",
+          strong: "#7E2320",
+          deep: "#5E1A18",
+          fire: "#C5462E",
+        },
+        // Sage olive — eyebrows / hairlines / system accent
+        sage: {
+          DEFAULT: "#828651",
+          strong: "#6A6E2F",
+          deep: "#545727",
+        },
+        // Peach blush — italic accent on forest
+        peach: {
+          DEFAULT: "#D9A88E",
+          strong: "#C9947A",
+        },
+        // Legacy aliases — points to deck palette so prior usage flips automatically
         teal: {
-          DEFAULT: "#1FB6B8",
-          50: "#E6F7F7",
-          100: "#C0EBEC",
-          200: "#92DDDF",
-          300: "#5DCBCD",
-          400: "#1FB6B8",
-          500: "#149FA1",
-          600: "#0D8587",
-          700: "#0A6D6F",
-          800: "#08585A",
-          900: "#063D3F",
+          DEFAULT: "#828651",
+          50: "#EEEFE0",
+          100: "#DEDFC1",
+          200: "#BFC289",
+          300: "#A0A55E",
+          400: "#828651",
+          500: "#6A6E2F",
+          600: "#545727",
+          700: "#3F4319",
+          800: "#2E3013",
+          900: "#1E1F0C",
         },
-        // Warm orange / gold — conversion, high-value CTA
         gold: {
-          DEFAULT: "#E68A3F",
-          50: "#FBEFE2",
-          100: "#F6DBBC",
-          200: "#F0C28C",
-          300: "#E9A65F",
-          400: "#E68A3F",
-          500: "#D67226",
-          600: "#B35C1A",
-          700: "#8C4715",
-          fire: "#F59E0B", // selective high-value CTA
+          DEFAULT: "#9C2B28",
+          50: "#F6E0DD",
+          100: "#EEC1BD",
+          200: "#DD8E89",
+          300: "#C9554F",
+          400: "#9C2B28",
+          500: "#7E2320",
+          600: "#5E1A18",
+          700: "#421211",
+          fire: "#C5462E",
         },
-        // Muted greys
+        // Muted greys for neutral surfaces
         mute: {
-          100: "#CCCCCC",
-          200: "#A0A0A0",
-          300: "#888888",
-          400: "#6B6F73",
-          500: "#4A4E53",
+          100: "#E0DBC9",
+          200: "#C2BDA7",
+          300: "#9F9A85",
+          400: "#75715F",
+          500: "#4A4737",
         },
-        // Status
-        live: "#22C55E",
-        success: "#22C55E",
-        warn: "#F59E0B",
-        danger: "#EF4444",
-        // Hairline
-        hairline: "rgba(255,255,255,0.08)",
-        "hairline-strong": "rgba(255,255,255,0.14)",
-        "hairline-ink": "rgba(11,15,18,0.10)",
+        live: "#9C2B28",
+        success: "#5C7A3F",
+        warn: "#B45309",
+        danger: "#9C2B28",
+        hairline: "rgba(31,42,31,0.10)",
+        "hairline-strong": "rgba(31,42,31,0.18)",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
@@ -92,20 +110,20 @@ const config: Config = {
         pill: "999px",
       },
       boxShadow: {
-        xs: "0 1px 0 rgba(0,0,0,0.04)",
-        sm: "0 1px 2px rgba(0,0,0,0.06)",
-        md: "0 6px 24px rgba(0,0,0,0.18)",
-        lg: "0 18px 60px rgba(0,0,0,0.28)",
-        cta: "0 1px 0 rgba(0,0,0,0.4), 0 10px 30px rgba(230,138,63,0.32)",
-        teal: "0 0 0 1px rgba(31,182,184,0.30), 0 10px 28px rgba(31,182,184,0.18)",
+        xs: "0 1px 0 rgba(31,42,31,0.04)",
+        sm: "0 1px 2px rgba(31,42,31,0.06)",
+        md: "0 1px 2px rgba(31,42,31,0.05), 0 8px 24px rgba(31,42,31,0.10)",
+        lg: "0 1px 2px rgba(31,42,31,0.06), 0 18px 60px rgba(31,42,31,0.14)",
+        cta: "0 1px 0 rgba(126,35,32,0.5), 0 10px 28px rgba(156,43,40,0.32)",
+        sage: "0 0 0 1px rgba(130,134,81,0.30), 0 10px 28px rgba(130,134,81,0.18)",
       },
       backgroundImage: {
         "grad-cinematic":
-          "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(31,182,184,0.18), transparent 55%), linear-gradient(180deg, #14181C 0%, #0B0F12 100%)",
+          "radial-gradient(ellipse 80% 60% at 25% 0%, rgba(217,168,142,0.18), transparent 60%), linear-gradient(180deg, #243124 0%, #1B2820 100%)",
         "grad-onair":
-          "linear-gradient(120deg, rgba(31,182,184,0.18) 0%, rgba(11,15,18,0.0) 60%)",
+          "linear-gradient(120deg, rgba(130,134,81,0.16) 0%, rgba(27,40,32,0) 60%)",
         "grad-conversion":
-          "linear-gradient(120deg, rgba(230,138,63,0.18) 0%, rgba(11,15,18,0.0) 60%)",
+          "linear-gradient(120deg, rgba(156,43,40,0.16) 0%, rgba(242,235,216,0) 60%)",
       },
       keyframes: {
         pulseLive: {

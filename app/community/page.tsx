@@ -90,24 +90,24 @@ export default function CommunityPage() {
             <article key={ic.id} className="surface-ink rounded-lg p-5">
               <div className="flex items-center gap-3">
                 <ChannelMedallion number={String(i + 1).padStart(2, "0")} accent="teal" size="sm" />
-                <div className="text-[11px] mono uppercase tracking-[0.18em] text-white/55">
+                <div className="text-[11px] mono uppercase tracking-[0.18em] text-ink/55">
                   {ic.familySlug.replace("-", " · ")}
                 </div>
               </div>
               <h3 className="h3 mt-3">{ic.name}</h3>
-              <p className="text-[13.5px] text-white/70 mt-2 leading-relaxed">{ic.description}</p>
-              <div className="mt-4 grid grid-cols-3 gap-3 text-[10.5px] mono uppercase tracking-[0.16em] text-white/55">
+              <p className="text-[13.5px] text-ink/70 mt-2 leading-relaxed">{ic.description}</p>
+              <div className="mt-4 grid grid-cols-3 gap-3 text-[10.5px] mono uppercase tracking-[0.16em] text-ink/55">
                 <div>
-                  <div className="text-white/40">Members</div>
-                  <div className="text-white/85 text-[12.5px] mt-0.5">{compactNumber(ic.members)}</div>
+                  <div className="text-ink/40">Members</div>
+                  <div className="text-ink/85 text-[12.5px] mt-0.5">{compactNumber(ic.members)}</div>
                 </div>
                 <div>
-                  <div className="text-white/40">Weekly active</div>
-                  <div className="text-white/85 text-[12.5px] mt-0.5">{compactNumber(ic.weeklyActive)}</div>
+                  <div className="text-ink/40">Weekly active</div>
+                  <div className="text-ink/85 text-[12.5px] mt-0.5">{compactNumber(ic.weeklyActive)}</div>
                 </div>
                 <div>
-                  <div className="text-white/40">Top ritual</div>
-                  <div className="text-white/85 text-[12.5px] mt-0.5 truncate">{ritualLabels[ic.topRitual]}</div>
+                  <div className="text-ink/40">Top ritual</div>
+                  <div className="text-ink/85 text-[12.5px] mt-0.5 truncate">{ritualLabels[ic.topRitual]}</div>
                 </div>
               </div>
             </article>
@@ -144,13 +144,13 @@ export default function CommunityPage() {
                 {c.signature.map((s) => (
                   <span
                     key={s}
-                    className="text-[10.5px] mono uppercase tracking-[0.16em] px-2 py-0.5 rounded-pill border hairline text-white/65"
+                    className="text-[10.5px] mono uppercase tracking-[0.16em] px-2 py-0.5 rounded-pill border hairline text-ink/65"
                   >
                     {s}
                   </span>
                 ))}
               </div>
-              <div className="mt-3 pt-3 border-t hairline flex items-center justify-between text-[10.5px] mono uppercase tracking-[0.16em] text-white/55">
+              <div className="mt-3 pt-3 border-t hairline flex items-center justify-between text-[10.5px] mono uppercase tracking-[0.16em] text-ink/55">
                 <span>Top family · {c.topFamily.replace("-", " · ")}</span>
                 {c.topCity ? <span>{c.topCity}</span> : null}
               </div>
@@ -166,17 +166,17 @@ export default function CommunityPage() {
           <h3 className="h3 mt-2 !text-[var(--ink)]">
             We invite — we don't accept submissions.
           </h3>
-          <p className="text-[14px] text-[#3a3a3a] mt-3 leading-relaxed">
+          <p className="text-[14px] text-[var(--ink-soft)] mt-3 leading-relaxed">
             Miojo TV is a curated network. Creators and ambassadors enter
             through the Miojo Code — a documented taste, tone, and category
             standard. Apply for a city or guest-curator week below; the team
             reads every application.
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
-            <button className="inline-flex items-center gap-2 rounded-pill bg-[var(--ink)] text-white text-[12px] font-semibold tracking-[0.04em] px-3.5 py-2">
+            <button className="inline-flex items-center gap-2 rounded-pill bg-[var(--cream)] text-ink text-[12px] font-semibold tracking-[0.04em] px-3.5 py-2">
               Apply · City Ambassador <ArrowUpRight size={13} />
             </button>
-            <button className="inline-flex items-center gap-2 rounded-pill border border-[rgba(11,15,18,0.20)] text-[var(--ink)] text-[12px] font-semibold tracking-[0.04em] px-3.5 py-2">
+            <button className="inline-flex items-center gap-2 rounded-pill border border-[rgba(31,42,31,0.20)] text-[var(--ink)] text-[12px] font-semibold tracking-[0.04em] px-3.5 py-2">
               Apply · Guest Curator Week <ArrowUpRight size={13} />
             </button>
           </div>

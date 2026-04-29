@@ -40,13 +40,13 @@ export function PlatformProofStrip() {
         return (
           <article key={it.eyebrow} className="surface-ink rounded-lg p-5">
             <div className="flex items-center gap-2.5">
-              <span className="w-7 h-7 rounded-full bg-[rgba(31,182,184,0.10)] border border-[rgba(31,182,184,0.40)] flex items-center justify-center text-[var(--teal)]">
+              <span className="w-7 h-7 rounded-full bg-[rgba(130,134,81,0.10)] border border-[rgba(130,134,81,0.40)] flex items-center justify-center text-[var(--teal)]">
                 <Icon size={13} strokeWidth={1.8} />
               </span>
               <Eyebrow>{it.eyebrow}</Eyebrow>
             </div>
             <h4 className="text-[15px] font-semibold mt-3 leading-snug">{it.title}</h4>
-            <p className="text-[13px] text-white/65 mt-2 leading-relaxed">{it.body}</p>
+            <p className="text-[13px] text-ink/65 mt-2 leading-relaxed">{it.body}</p>
           </article>
         )
       })}

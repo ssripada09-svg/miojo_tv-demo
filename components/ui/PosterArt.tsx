@@ -1,21 +1,15 @@
 import { cn } from "@/lib/cn"
 import type { Program } from "@/data/types"
 
+// Deck-aligned poster gradients — forest base with peach / clay / sage washes.
 const TONES: Record<NonNullable<Program["posterTone"]>, string> = {
-  deep:
-    "from-[#0F1A1B] via-[#0B1414] to-[#06090A]",
-  warm:
-    "from-[#3A2718] via-[#21130A] to-[#0E0805]",
-  sage:
-    "from-[#13312F] via-[#0C1F1E] to-[#050D0C]",
-  rose:
-    "from-[#3B1F22] via-[#22101A] to-[#100509]",
-  clay:
-    "from-[#3B1A11] via-[#1F0B07] to-[#0A0302]",
-  ink:
-    "from-[#16191D] via-[#0D1013] to-[#050708]",
-  gold:
-    "from-[#3D2410] via-[#1F1207] to-[#0A0502]",
+  deep:  "from-[#243124] via-[#1B2820] to-[#0F1614]", // forest core
+  warm:  "from-[#3A2114] via-[#1F140A] to-[#0F0805]", // warm bark
+  sage:  "from-[#3A4023] via-[#23270F] to-[#0F1107]", // sage olive deep
+  rose:  "from-[#3A1B1A] via-[#1F100E] to-[#0F0504]", // rose-bark
+  clay:  "from-[#3A1A12] via-[#1E0A07] to-[#0E0303]", // clay-fire
+  ink:   "from-[#1A2620] via-[#0F1814] to-[#06080A]", // ink forest
+  gold:  "from-[#3A2516] via-[#1E140A] to-[#0E0703]", // warm gold-bark
 }
 
 export function PosterArt({
@@ -38,22 +32,23 @@ export function PosterArt({
   const grad = TONES[program.posterTone] ?? TONES.deep
   const accent =
     program.familySlug === "beauty"
-      ? "rgba(230,138,63,0.45)"
+      ? "rgba(217,168,142,0.50)"     // peach
       : program.familySlug === "wellness"
-        ? "rgba(31,182,184,0.45)"
+        ? "rgba(130,134,81,0.50)"   // sage
         : program.familySlug === "fashion"
-          ? "rgba(247,244,238,0.30)"
+          ? "rgba(217,168,142,0.42)" // peach blush
           : program.familySlug === "food"
-            ? "rgba(245,158,11,0.42)"
+            ? "rgba(197,70,46,0.45)" // fire
             : program.familySlug === "cities"
-              ? "rgba(31,182,184,0.40)"
+              ? "rgba(130,134,81,0.42)" // sage
               : program.familySlug === "brand-worlds"
-                ? "rgba(230,138,63,0.42)"
+                ? "rgba(156,43,40,0.45)" // clay
                 : program.familySlug === "creators"
-                  ? "rgba(31,182,184,0.32)"
-                  : "rgba(247,244,238,0.22)"
+                  ? "rgba(217,168,142,0.36)" // peach soft
+                  : "rgba(217,168,142,0.35)" // miojo signal · peach
   return (
     <div
+      data-on-forest=""
       className={cn(
         aspect,
         "relative w-full overflow-hidden rounded-lg",
@@ -62,7 +57,6 @@ export function PosterArt({
         className,
       )}
     >
-      {/* atmospheric blooms */}
       <div
         className="absolute -top-12 -left-10 w-[60%] h-[60%] blur-3xl opacity-70"
         style={{ background: `radial-gradient(circle, ${accent}, transparent 60%)` }}
@@ -71,23 +65,21 @@ export function PosterArt({
         className="absolute -bottom-16 -right-10 w-[55%] h-[55%] blur-3xl opacity-60"
         style={{ background: `radial-gradient(circle, ${accent}, transparent 65%)` }}
       />
-      {/* hairline grid */}
       <div
         className="absolute inset-0 opacity-[0.10]"
         style={{
           backgroundImage:
-            "linear-gradient(0deg, rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)",
+            "linear-gradient(0deg, rgba(217,168,142,0.55) 1px, transparent 1px), linear-gradient(90deg, rgba(217,168,142,0.55) 1px, transparent 1px)",
           backgroundSize: "44px 44px",
         }}
       />
-      {/* editorial mark */}
       <div className="absolute inset-0 p-4 md:p-5 flex flex-col justify-between">
         <div className="flex items-center gap-2">
-          <span className="text-[10px] mono uppercase tracking-[0.20em] text-white/70">
+          <span className="text-[10px] mono uppercase tracking-[0.20em] text-[rgba(242,235,216,0.78)]">
             {program.familySlug.replace("-", " · ")}
           </span>
         </div>
-        <div className="text-white/95 font-serif italic text-2xl md:text-[1.85rem] leading-[1.05] max-w-[18ch] drop-shadow">
+        <div className="text-[var(--peach)] font-serif italic text-2xl md:text-[1.85rem] leading-[1.05] max-w-[18ch] drop-shadow">
           {program.title}
         </div>
       </div>

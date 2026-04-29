@@ -16,7 +16,7 @@ const ITEMS = [
 export function BottomNav() {
   const pathname = usePathname()
   return (
-    <nav className="fixed bottom-0 inset-x-0 z-50 md:hidden border-t hairline backdrop-blur-md bg-[rgba(11,15,18,0.92)]">
+    <nav className="fixed bottom-0 inset-x-0 z-50 md:hidden border-t hairline backdrop-blur-md bg-[rgba(242,235,216,0.92)]">
       <ul className="grid grid-cols-5">
         {ITEMS.map((item) => {
           const Icon = item.icon
@@ -27,7 +27,7 @@ export function BottomNav() {
                 href={item.href}
                 className={cn(
                   "flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] mono uppercase tracking-[0.16em]",
-                  active ? "text-[var(--teal)]" : "text-white/55",
+                  active ? "text-[var(--teal)]" : "text-ink/55",
                 )}
               >
                 <Icon size={18} strokeWidth={1.6} />

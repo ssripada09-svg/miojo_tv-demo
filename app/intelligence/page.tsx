@@ -143,13 +143,13 @@ export default function IntelligencePage() {
                 </span>
               </div>
               <h4 className="text-[15.5px] font-semibold mt-1.5">{c.name}</h4>
-              <div className="text-[12px] text-white/65 mt-1">
+              <div className="text-[12px] text-ink/65 mt-1">
                 {compactNumber(c.size)} members · top family {c.topFamily.replace("-", " · ")}
                 {c.topCity ? ` · ${c.topCity}` : ""}
               </div>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {c.signature.map((s) => (
-                  <span key={s} className="text-[10.5px] mono uppercase tracking-[0.16em] px-2 py-0.5 rounded-pill border hairline text-white/65">
+                  <span key={s} className="text-[10.5px] mono uppercase tracking-[0.16em] px-2 py-0.5 rounded-pill border hairline text-ink/65">
                     {s}
                   </span>
                 ))}
@@ -224,22 +224,22 @@ function Pillar({
 }) {
   const accent =
     tone === "teal"
-      ? "border-[rgba(31,182,184,0.40)] bg-[rgba(31,182,184,0.06)]"
+      ? "border-[rgba(130,134,81,0.40)] bg-[rgba(130,134,81,0.08)]"
       : tone === "gold"
-        ? "border-[rgba(230,138,63,0.40)] bg-[rgba(230,138,63,0.05)]"
-        : "border-[rgba(247,244,238,0.30)] bg-[rgba(247,244,238,0.04)]"
+        ? "border-[rgba(156,43,40,0.35)] bg-[rgba(156,43,40,0.06)]"
+        : "border-[rgba(31,42,31,0.18)] bg-[var(--cream-300)]"
   const eyebrowColor =
-    tone === "teal" ? "text-[var(--teal)]" : tone === "gold" ? "text-[var(--gold)]" : "text-white/85"
+    tone === "teal" ? "text-[var(--sage-deep)]" : tone === "gold" ? "text-[var(--clay)]" : "text-ink/85"
   return (
     <div className={`rounded-lg border p-5 ${accent} flex flex-col gap-4`}>
       <div>
         <div className={`text-[10.5px] mono uppercase tracking-[0.20em] ${eyebrowColor}`}>{label}</div>
-        <div className="text-[11.5px] mono uppercase tracking-[0.16em] text-white/55 mt-1">{sub}</div>
+        <div className="text-[11.5px] mono uppercase tracking-[0.16em] text-ink/55 mt-1">{sub}</div>
       </div>
-      <ul className="space-y-1.5 text-[13.5px] text-white/85">
+      <ul className="space-y-1.5 text-[13.5px] text-ink/85">
         {items.map((i) => (
           <li key={i} className="flex items-start gap-2">
-            <span className="mt-2 w-1 h-1 rounded-full bg-white/50 shrink-0" />
+            <span className="mt-2 w-1 h-1 rounded-full bg-ink/40 shrink-0" />
             <span>{i}</span>
           </li>
         ))}

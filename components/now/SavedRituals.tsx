@@ -29,7 +29,7 @@ export function SavedRituals() {
         </div>
         <Link
           href="/community"
-          className="inline-flex items-center gap-2 text-[12px] mono uppercase tracking-[0.18em] text-white/65 hover:text-white"
+          className="inline-flex items-center gap-2 text-[12px] mono uppercase tracking-[0.18em] text-ink/65 hover:text-ink"
         >
           <Bookmark size={14} /> Open my lane →
         </Link>

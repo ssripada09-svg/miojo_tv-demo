@@ -21,7 +21,7 @@ export function RitualRail() {
   return (
     <div>
       <div className="flex items-end justify-between gap-4 flex-wrap">
-        <div className="text-[14px] text-white/65 max-w-[60ch]">
+        <div className="text-[14px] text-ink/65 max-w-[60ch]">
           Ritual rails are how Miojo TV programs around behavior, not feeds.
           Pick a ritual — the channel system rebuilds itself around it.
         </div>

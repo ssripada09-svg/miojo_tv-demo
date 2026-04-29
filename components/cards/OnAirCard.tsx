@@ -24,28 +24,28 @@ export function OnAirCard({ channel }: { channel: Channel }) {
       <div className="flex items-center gap-3">
         <ChannelMedallion number={channel.number} accent="teal" />
         <div className="min-w-0 flex-1">
-          <div className="text-[11px] mono uppercase tracking-[0.18em] text-white/55 truncate">
+          <div className="text-[11px] mono uppercase tracking-[0.18em] text-ink/55 truncate">
             {channel.name}
           </div>
-          <div className="text-[14px] font-semibold text-white mt-0.5 truncate">
+          <div className="text-[14px] font-semibold text-ink mt-0.5 truncate">
             {program ? program.title : nextProgram ? nextProgram.title : "Off air"}
           </div>
         </div>
         {current ? (
           <StatusTag status={current.label} />
         ) : (
-          <span className="text-[10px] mono uppercase tracking-[0.18em] text-white/45">
+          <span className="text-[10px] mono uppercase tracking-[0.18em] text-ink/45">
             Next · {next ? timeFromMinuteOfDay(next.startMin) : "—"}
           </span>
         )}
       </div>
-      <div className="mt-3 h-[3px] rounded-full bg-white/10 overflow-hidden">
+      <div className="mt-3 h-[3px] rounded-full bg-ink/10 overflow-hidden">
         <div
           className="h-full bg-[var(--teal)]"
           style={{ width: `${(progress * 100).toFixed(1)}%` }}
         />
       </div>
-      <div className="mt-2 flex items-center justify-between text-[10.5px] mono uppercase tracking-[0.16em] text-white/45">
+      <div className="mt-2 flex items-center justify-between text-[10.5px] mono uppercase tracking-[0.16em] text-ink/45">
         <span>
           {current
             ? `${timeFromMinuteOfDay(current.startMin)} · ${timeFromMinuteOfDay(current.endMin)}`

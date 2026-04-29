@@ -59,10 +59,10 @@ export default async function FamilyDetailPage({
 
   return (
     <div className="container pt-6 md:pt-10 pb-12">
-      <nav className="text-[11px] mono uppercase tracking-[0.18em] text-white/45 mb-6">
-        <Link href="/channels" className="hover:text-white">All channel families</Link>
-        <span className="mx-2 text-white/30">/</span>
-        <span className="text-white/65">{family.shortName}</span>
+      <nav className="text-[11px] mono uppercase tracking-[0.18em] text-ink/45 mb-6">
+        <Link href="/channels" className="hover:text-ink">All channel families</Link>
+        <span className="mx-2 text-ink/30">/</span>
+        <span className="text-ink/65">{family.shortName}</span>
       </nav>
 
       {/* Family hero */}
@@ -91,7 +91,7 @@ export default async function FamilyDetailPage({
         </div>
         <div className="surface-ink-raised rounded-lg p-6 flex flex-col">
           <Eyebrow tone="mute">Curator note · Ciarra</Eyebrow>
-          <p className="serif-italic !text-white/95 text-[1.45rem] leading-snug mt-3">
+          <p className="serif-italic !text-ink/95 text-[1.45rem] leading-snug mt-3">
             {`"${family.curatorNote}"`}
           </p>
           <div className="mt-auto pt-5 border-t hairline">
@@ -129,12 +129,12 @@ export default async function FamilyDetailPage({
                 <ChannelMedallion number={c.number} accent="teal" />
                 <div className="min-w-0">
                   <div className="text-[14px] font-semibold leading-tight truncate">{c.name}</div>
-                  <div className="text-[10.5px] mono uppercase tracking-[0.16em] text-white/45 mt-0.5">
+                  <div className="text-[10.5px] mono uppercase tracking-[0.16em] text-ink/45 mt-0.5">
                     {compactNumber(c.followers)} follows
                   </div>
                 </div>
               </div>
-              <p className="text-[12.5px] text-white/65 mt-3 leading-relaxed line-clamp-3">
+              <p className="text-[12.5px] text-ink/65 mt-3 leading-relaxed line-clamp-3">
                 {c.description}
               </p>
             </article>
@@ -173,7 +173,7 @@ export default async function FamilyDetailPage({
                 <PartnerBrandCard key={b.id} brand={b} />
               ))}
               {familyBrands.length === 0 ? (
-                <div className="surface-ink rounded-lg p-5 text-[13px] text-white/55">
+                <div className="surface-ink rounded-lg p-5 text-[13px] text-ink/55">
                   No active partner brands inside this family yet — Miojo Code applications are open.
                 </div>
               ) : null}
@@ -190,7 +190,7 @@ export default async function FamilyDetailPage({
                 <CreatorCard key={c.id} creator={c} />
               ))}
               {familyCreators.length === 0 ? (
-                <div className="surface-ink rounded-lg p-5 text-[13px] text-white/55">
+                <div className="surface-ink rounded-lg p-5 text-[13px] text-ink/55">
                   Family-aligned creators are added by invitation only — invite list is curated by Ciarra.
                 </div>
               ) : null}
@@ -218,7 +218,7 @@ export default async function FamilyDetailPage({
                   />
                 ))
               : (
-                <div className="surface-ink rounded-lg p-5 text-[13px] text-white/55">
+                <div className="surface-ink rounded-lg p-5 text-[13px] text-ink/55">
                   Conversion architecture for {family.shortName} is being scheduled.
                 </div>
               )}
@@ -234,7 +234,7 @@ export default async function FamilyDetailPage({
             {familyAi.length > 0 ? (
               familyAi.map((rec) => <AIRecommendationCard key={rec.id} rec={rec} />)
             ) : (
-              <div className="surface-ink rounded-lg p-5 text-[13px] text-white/55">
+              <div className="surface-ink rounded-lg p-5 text-[13px] text-ink/55">
                 No active AI recommendations for this family this cycle.
               </div>
             )}

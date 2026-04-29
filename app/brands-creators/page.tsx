@@ -93,8 +93,8 @@ export default function BrandsCreatorsPage() {
                 {packageLabel(row.tier)}
               </div>
               <p className="text-[14px] mt-3 leading-relaxed">{row.what}</p>
-              <p className="text-[12.5px] text-white/55 mt-3 leading-relaxed">
-                <span className="text-white/65 font-medium">Guard ·</span> {row.guard}
+              <p className="text-[12.5px] text-ink/55 mt-3 leading-relaxed">
+                <span className="text-ink/65 font-medium">Guard ·</span> {row.guard}
               </p>
             </article>
           ))}
@@ -151,21 +151,21 @@ export default function BrandsCreatorsPage() {
             return (
               <article key={step.label} className="surface-ink rounded-lg p-5">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-7 h-7 rounded-full bg-[rgba(31,182,184,0.10)] border border-[rgba(31,182,184,0.40)] flex items-center justify-center text-[var(--teal)]">
+                  <span className="w-7 h-7 rounded-full bg-[rgba(130,134,81,0.10)] border border-[rgba(130,134,81,0.40)] flex items-center justify-center text-[var(--teal)]">
                     <Icon size={13} strokeWidth={1.8} />
                   </span>
                   <div className="text-[10.5px] mono uppercase tracking-[0.18em] text-[var(--teal)]">
                     {step.label}
                   </div>
                 </div>
-                <p className="text-[13.5px] text-white/70 mt-3 leading-relaxed">{step.body}</p>
+                <p className="text-[13.5px] text-ink/70 mt-3 leading-relaxed">{step.body}</p>
               </article>
             )
           })}
         </div>
 
         <div className="surface-ink rounded-lg overflow-hidden">
-          <div className="px-5 py-3.5 border-b hairline text-[10.5px] mono uppercase tracking-[0.18em] text-white/55 flex items-center gap-3">
+          <div className="px-5 py-3.5 border-b hairline text-[10.5px] mono uppercase tracking-[0.18em] text-ink/55 flex items-center gap-3">
             <span>Live intake queue · {intakeQueue.length} items</span>
             <span className="ml-auto text-[var(--teal)]">8 awaiting Miojo Code</span>
           </div>
@@ -191,14 +191,14 @@ export default function BrandsCreatorsPage() {
                 <div key={it.id} className="px-5 py-4 grid grid-cols-1 md:grid-cols-[1fr_180px_180px_140px] gap-3 items-center">
                   <div className="min-w-0">
                     <div className="text-[14px] font-semibold leading-tight truncate">{it.title}</div>
-                    <div className="text-[11px] mono uppercase tracking-[0.16em] text-white/55 mt-0.5 truncate">
+                    <div className="text-[11px] mono uppercase tracking-[0.16em] text-ink/55 mt-0.5 truncate">
                       {it.source.replace(/_/g, " ")} · {it.contributor}
                     </div>
                   </div>
-                  <div className="text-[11.5px] text-white/65 leading-snug">{it.notes}</div>
-                  <div className="text-[10.5px] mono uppercase tracking-[0.16em] text-white/55">
+                  <div className="text-[11.5px] text-ink/65 leading-snug">{it.notes}</div>
+                  <div className="text-[10.5px] mono uppercase tracking-[0.16em] text-ink/55">
                     Family · {it.proposedFamily.replace("-", " · ")}
-                    <div className="text-white/45 mt-0.5">Submitted · {it.submittedAt}</div>
+                    <div className="text-ink/45 mt-0.5">Submitted · {it.submittedAt}</div>
                   </div>
                   <div className="flex md:justify-end">
                     <span className={`tag-status ${statusTone}`}>{statusLabel}</span>
